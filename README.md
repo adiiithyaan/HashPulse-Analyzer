@@ -2,7 +2,7 @@
 
 HashPulse is a sleek, responsive, and secure client-side password analyzer and generator. It evaluates the strength of a user's password using real-time entropy calculation and creates cryptographically secure, high-entropy passwords directly in the browser.
 
-Live Demo: https://adiiithyaan.github.io/hashpulse-analyzer/
+Live Demo: https://adiiithyaan.github.io/HashPulse-Analyzer/
 ---
 
 ## ✨ Features
