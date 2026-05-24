@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HashPulse || Password Analyzer</title>
+  <style>
+    :root {
+      --bg-main: #0d0f12;
+      --bg-card: #161920;
+      --border-color: #262b36;
+      --text-muted: #8a93a6;
+      --accent-gold: #c5a880;
+      --strength-weak: #ef4444;
+      --strength-med: #f59e0b;
+      --strength-strong: #10b981;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column; 
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 32px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      background: #1c202b;
+      border: 1px solid var(--border-color);
+      padding: 14px;
+      border-radius: 8px;
+      color: #fff;
+      font-family: monospace;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    .meter-container {
+      height: 6px;
+      background: #222733;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .meter-bar {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: #1a1e29;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 24px;
+    }
+
+    .metric-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .metric-item strong {
+      font-size: 15px;
+      color: #fff;
+      font-family: monospace;
+    }
+
+    .generator-zone {
+      border-top: 1px solid var(--border-color);
+      margin-top: 28px;
+      padding-top: 20px;
+    }
+
+    .gen-controls {
+      margin-bottom: 16px;
+    }
+
+    .slider-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .slider-container span {
+      font-family: monospace;
+      color: var(--accent-gold);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-gold);
+      margin-bottom: 16px;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .checkbox-item input {
+      accent-color: var(--accent-gold);
+      cursor: pointer;
+    }
+
+    button {
+      background: transparent;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background: var(--accent-gold);
+      color: var(--bg-main);
+    }
+
+    .output-box {
+      background: #1c202b;
+      padding: 14px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 15px;
+      margin-top: 12px;
+      text-align: center;
+      border: 1px dashed var(--border-color);
+      cursor: pointer;
+      word-break: break-all;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 24px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>HashPulse Analyzer</h2>
+    
+    <div class="group">
+      <label for="passInput">Evaluate Your Secret</label>
+      <input type="text" id="passInput" placeholder="Type or paste to analyze...">
+      <div class="meter-container">
+        <div id="meterBar" class="meter-bar"></div>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-item">
+        <span>Security Tier</span>
+        <strong id="lblTier">Empty</strong>
+      </div>
+      <div class="metric-item">
+        <span>Entropy Strength</span>
+        <strong id="lblEntropy">0 bits</strong>
+      </div>
+      <div class="metric-item" style="grid-column: span 2;">
+        <span>Est. Crack Resistance</span>
+        <strong id="lblTime">Instant</strong>
+      </div>
+    </div>
+
+    <div class="generator-zone">
+      <div class="gen-controls">
+        <div class="slider-container">
+          <label style="margin: 0;">Password Length</label>
+          <span id="lengthVal">16</span>
+        </div>
+        <input type="range" id="genLength" min="8" max="32" value="16">
+
+        <div class="checkbox-grid">
+          <label class="checkbox-item">
+            <input type="checkbox" id="chkUpper" checked> Uppercase (A-Z)
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="chkLower" checked> Lowercase (a-z)
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="chkNum" checked> Numbers (0-9)
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="chkSym" checked> Symbols (!@#$...)
+          </label>
+        </div>
+      </div>
+
+      <button id="btnGen">Generate High-Entropy Password</button>
+      <div class="output-box" id="genOutput" title="Click to copy">Click generate above...</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2026 HashPulse. All Rights Reserved.
+  </div>
+
+  <script>
+    const passInput = document.getElementById('passInput');
+    const meterBar = document.getElementById('meterBar');
+    const lblTier = document.getElementById('lblTier');
+    const lblEntropy = document.getElementById('lblEntropy');
+    const lblTime = document.getElementById('lblTime');
+    
+    const btnGen = document.getElementById('btnGen');
+    const genOutput = document.getElementById('genOutput');
+    const genLength = document.getElementById('genLength');
+    const lengthVal = document.getElementById('lengthVal');
+    
+    const chkUpper = document.getElementById('chkUpper');
+    const chkLower = document.getElementById('chkLower');
+    const chkNum = document.getElementById('chkNum');
+    const chkSym = document.getElementById('chkSym');
+ 
+    genLength.addEventListener('input', (e) => {
+      lengthVal.textContent = e.target.value;
+    });
+
+    function analyze(password) {
+      let pool = 0;
+      if (/[a-z]/.test(password)) pool += 26;
+      if (/[A-Z]/.test(password)) pool += 26;
+      if (/[0-9]/.test(password)) pool += 10;
+      if (/[^a-zA-Z0-9]/.test(password)) pool += 33;
+
+      const len = password.length;
+      if (len === 0 || pool === 0) return { score: 0, tier: "Empty", bits: 0, time: "Instant", color: "#222733" };
+
+      const entropy = Math.round(len * Math.log2(pool));
+      
+      if (entropy < 35) return { score: 25, tier: "Very Weak", bits: entropy, time: "Seconds", color: "var(--strength-weak)" };
+      if (entropy < 60) return { score: 50, tier: "Weak", bits: entropy, time: "Minutes to Hours", color: "var(--strength-med)" };
+      if (entropy < 80) return { score: 75, tier: "Moderate", bits: entropy, time: "Months to Years", color: "var(--accent-gold)" };
+      return { score: 100, tier: "Strong", bits: entropy, time: "Centuries", color: "var(--strength-strong)" };
+    }
+
+    passInput.addEventListener('input', (e) => {
+      const res = analyze(e.target.value);
+      meterBar.style.width = res.score + '%';
+      meterBar.style.backgroundColor = res.color;
+      lblTier.textContent = res.tier;
+      lblTier.style.color = res.score > 0 ? res.color : '#fff';
+      lblEntropy.textContent = res.bits + " bits";
+      lblTime.textContent = res.time;
+    });
+
+    btnGen.addEventListener('click', () => {
+      const uppers = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const lowers = "abcdefghijklmnopqrstuvwxyz";
+      const numbers = "0123456789";
+      const symbols = "!@#$%^&*()_+-=[]{}|;:,.<>?";
+
+      let charPool = "";
+      let guaranteedChars = [];
+
+      if (chkUpper.checked) {
+        charPool += uppers;
+        guaranteedChars.push(uppers[getRandomByte() % uppers.length]);
+      }
+      if (chkLower.checked) {
+        charPool += lowers;
+        guaranteedChars.push(lowers[getRandomByte() % lowers.length]);
+      }
+      if (chkNum.checked) {
+        charPool += numbers;
+        guaranteedChars.push(numbers[getRandomByte() % numbers.length]);
+      }
+      if (chkSym.checked) {
+        charPool += symbols;
+        guaranteedChars.push(symbols[getRandomByte() % symbols.length]);
+      }
+
+      if (charPool === "") {
+        genOutput.textContent = "⚠️ Select at least one option!";
+        genOutput.style.color = "var(--strength-weak)";
+        return;
+      }
+
+      const length = parseInt(genLength.value);
+      let passwordArr = [...guaranteedChars];
+
+      const remainingLength = length - passwordArr.length;
+      if (remainingLength > 0) {
+        const randomValues = new Uint32Array(remainingLength);
+        window.crypto.getRandomValues(randomValues);
+        for (let i = 0; i < remainingLength; i++) {
+          passwordArr.push(charPool[randomValues[i] % charPool.length]);
+        }
+      }
+
+      for (let i = passwordArr.length - 1; i > 0; i--) {
+        const j = getRandomByte() % (i + 1);
+        [passwordArr[i], passwordArr[j]] = [passwordArr[j], passwordArr[i]];
+      }
+
+      const finalPassword = passwordArr.join('');
+      genOutput.textContent = finalPassword;
+      genOutput.style.color = "#ffffff";
+    });
+
+    function getRandomByte() {
+      const buf = new Uint8Array(1);
+      window.crypto.getRandomValues(buf);
+      return buf[0];
+    }
+
+    genOutput.addEventListener('click', () => {
+      if (genOutput.textContent.includes('...') || genOutput.textContent.includes('⚠️')) return;
+      navigator.clipboard.writeText(genOutput.textContent);
+      const original = genOutput.textContent;
+      genOutput.textContent = "✓ Copied to clipboard!";
+      genOutput.style.color = "var(--strength-strong)";
+      setTimeout(() => { 
+        genOutput.textContent = original; 
+        genOutput.style.color = "#ffffff";
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
