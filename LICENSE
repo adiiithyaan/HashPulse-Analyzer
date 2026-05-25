@@ -1,25 +1,25 @@
-                    GNU GENERAL PUBLIC LICENSE
-                     Version 3, 29 June 2007
+HashPulse-Analyzer PROPRIETARY SOURCE-AVAILABLE LICENSE
 
- Copyright (C) 2026  HashPulse-Analyzer | adiiithyaan
+Copyright (c) 2026 adiiithyaan.
 
- Everyone is permitted to copy and distribute verbatim copies
- of this license document, but changing it is not allowed.
+1. GRANT OF LICENSE
+Subject to the terms of this License, the Author hereby grants you a non-exclusive, 
+non-transferable, royalty-free license to download, install, and execute the 
+software strictly for personal, educational, and evaluation purposes.
 
-                            Preamble
+2. RESTRICTIONS ON EDITING AND MODIFICATION
+You shall not modify, edit, adapt, alter, translate, or create derivative works 
+of the software or any individual source file. The code must remain exactly as 
+distributed by the copyright holder.
 
-  The GNU General Public License is a free, copyleft license for
-software and other kinds of works.
+3. RESTRICTIONS ON DELETION AND REMOVAL
+You shall not delete, remove, destroy, or modify any file, documentation, or 
+copyright/licensing notice contained within the software package.
 
-  This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
+4. DISTRIBUTION RESTRICTIONS
+You are strictly prohibited from redistributing, re-hosting, or publishing 
+modified or unmodified copies of this repository outside of official GitHub forks.
 
-  This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-  You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+5. TERMINATION
+Any violation of these terms automatically terminates your permission to use 
+the software.
